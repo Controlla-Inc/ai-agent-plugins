@@ -3,6 +3,7 @@
 Make music with your AI agent. These plugins connect agents like Claude Code, Codex, Cursor and
 GitHub Copilot to [Controlla Voice](https://voice.controlla.xyz/mcp) and your DAW.
 
+- [`controlla/`](#controlla): swap voices, split stems, generate and remix songs, clone drum kits and get MIDI from your agent, on the audio files on your computer (Claude Code and other agents)
 - [`ableton/`](#ableton): build an AI song into an editable Ableton Live session, or [score a video clip](#score-a-video-music-to-movie) in Ableton (Claude Code and other agents)
 - [`logic/`](#logic-chatgpt): rebuild an AI song as an editable Logic Pro session (ChatGPT)
 
@@ -14,6 +15,61 @@ Each plugin folder is packaged two ways:
 
 The skills follow the open [Agent Skills](https://agentskills.io) format, so both packages share
 the same skill.
+
+## controlla
+
+The Controlla Voice connector, ready to use from your agent. Point it at an audio file on your
+computer and ask for what you want. It uploads the file, runs the job on Controlla and saves the
+results in a folder next to the original.
+
+> *"Swap the vocal in ~/Music/demo.wav into a soulful female voice."*
+>
+> *"Split this song into vocals, drums and bass."*
+>
+> *"Make me an afro R&B song about leaving the city, then give me the MIDI."*
+
+It can swap a vocal into one of your voices or the public library (or into the voice from another
+recording), split stems, generate songs from a prompt or lyrics, remix a track in a new style,
+clone a song's drum kit, transcribe a song to MIDI, and train your own voice.
+
+### Install in Claude Code
+
+Run this in Claude Code (version 2.1.275 or later):
+
+```
+/plugin install controlla --marketplace Controlla-Inc/ai-agent-plugins
+```
+
+On an older Claude Code, run these two commands **one at a time**:
+
+```
+/plugin marketplace add Controlla-Inc/ai-agent-plugins
+```
+
+```
+/plugin install controlla@controlla
+```
+
+Then sign in: run `/mcp`, pick the Controlla server, choose **Authenticate** and sign in to
+Controlla in your browser. There's no API key to copy.
+
+If you already added the connector by hand (`claude mcp add … controlla …`), remove it with
+`claude mcp remove controlla` so you don't see every tool twice. The `ableton` plugin already
+includes this connector, so you don't need both.
+
+### Install in other agents
+
+Add the `controlla/` folder as an Agent Plugins plugin, the way your agent installs them. It
+registers the connector (`https://api.controlla.xyz/mcp`), which signs in on first use.
+
+### You need
+
+- A paid [Controlla Voice](https://voice.controlla.xyz) plan. Jobs spend your credits (song to MIDI
+  is free); the agent checks your balance and tells you the cost before bigger jobs.
+- `curl` (already on macOS and most Linux systems). `ffmpeg` only if you want to use formats other
+  than mp3, wav, ogg, flac, m4a or webm.
+
+Privacy: [voice.controlla.xyz/legal/privacy](https://voice.controlla.xyz/legal/privacy)
 
 ## ableton
 

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "controlla",
+  "version": "0.1.0",
+  "description": "Make music with Controlla Voice from your agent: swap a vocal into any AI voice, split a song into stems, generate original songs, remix a track, clone a drum kit, transcribe a song to MIDI and train your own voice. Works on audio files on your computer and saves the results next to them.",
+  "author": {
+    "name": "Controlla",
+    "url": "https://voice.controlla.xyz"
+  },
+  "homepage": "https://voice.controlla.xyz/mcp",
+  "repository": "https://github.com/Controlla-Inc/ai-agent-plugins",
+  "keywords": [
+    "music",
+    "voice",
+    "ai-voice",
+    "stems",
+    "song-generation",
+    "midi",
+    "controlla"
+  ]
+}

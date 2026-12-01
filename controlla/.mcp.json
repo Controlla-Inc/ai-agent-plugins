@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "controlla": {
+      "type": "http",
+      "url": "https://api.controlla.xyz/mcp"
+    }
+  }
+}

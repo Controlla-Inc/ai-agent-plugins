@@ -9,6 +9,13 @@
   },
   "plugins": [
     {
+      "name": "controlla",
+      "source": "./controlla",
+      "description": "Make music with Controlla Voice from your agent: swap a vocal into any AI voice, split a song into stems, generate original songs, remix a track, clone a drum kit, transcribe a song to MIDI and train your own voice. Works on audio files on your computer and saves the results next to them.",
+      "version": "0.1.0",
+      "category": "music"
+    },
+    {
       "name": "ableton",
       "source": "./ableton",
       "description": "Turn an AI-generated song into an editable Ableton Live session: stems, MIDI parts on real instruments, a cloned drum kit, reference stems and a first mix. Also scores a video clip: music rebuilt under the picture so it hits every cut, with sound FX.",
