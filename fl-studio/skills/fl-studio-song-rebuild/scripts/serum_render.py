@@ -35,7 +35,7 @@ def run(plugin, midi, recipe, dest):
     v = load()
     (dest / "Init.vst3preset").write_bytes(v.preset_data)
     v([], duration=0.1, sample_rate=sr, num_channels=2, reset=False, buffer_size=512)
-    byname = json.loads(recipe.read_text())
+    byname = json.loads(recipe.read_text(encoding='utf-8-sig'))
 
     def lookup(v):
         groups = {}

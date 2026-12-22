@@ -30,13 +30,13 @@ def make(files, labels, bpm, starts, dest):
         paths=[Path(tmp)/f'{i}.wav' for i in range(3)]
         for i,f in enumerate(paths):write(f,np.pad(np.concatenate(bank[i]),((0,count),(0,0)))[:total])
         build(paths,labels,bpm,1,count*2,dest)
-    page=dest.read_text()
+    page=dest.read_text(encoding='utf-8-sig')
     page=page.replace('let menu=el',"""const starts="""+str(starts)+""",actual=t=>starts[Math.floor(t/2)]+Math.floor(t)%2;
 el('title').textContent='Section comparison';
 let menu=el""")
     page=page.replace('cfg.first+a+n-1','actual(a)+n-1').replace('cfg.first+a','actual(a)').replace('cfg.first+i','actual(i)').replace('cfg.first+Math.floor(t)','actual(t)').replace('All bars','All sections')
     page=page.replace('4:4','4/4').replace('Switch takes at the same beat.', 'Switch takes at the same beat. Choose a section below or click a bar.').replace('Click the waveform to jump within the loop.','')
-    dest.write_text(page)
+    dest.write_text(page, encoding="utf-8")
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('files',nargs=3,type=Path);p.add_argument('--bpm',type=float,required=True);p.add_argument('--starts',type=int,nargs='+',required=True)

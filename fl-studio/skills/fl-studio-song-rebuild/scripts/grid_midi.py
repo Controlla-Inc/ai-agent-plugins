@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse,json,mido
 
 def prepare(source, intake, markers, dest, correction_ms=0):
-    grid=json.loads(intake.read_text())['grid']
+    grid=json.loads(intake.read_text(encoding='utf-8-sig'))['grid']
     bpm=grid['bpm']
     midi=mido.MidiFile(source)
     if midi.type==2:raise ValueError('Independent sequences need separate origin checks')

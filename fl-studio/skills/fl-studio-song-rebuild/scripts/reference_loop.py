@@ -18,9 +18,9 @@ def build(files,labels,bpm,first,bars,dest):
     target=min(3600,min(31000*x.std()/max(abs(x)) for x in audio))
     data=[base64.b64encode(np.rint(x*target/x.std()).astype('<i2')).decode() for x in audio]
     cfg=dict(first=first,bars=bars,rate=rate,bpm=bpm)
-    page=Path(__file__).with_name('reference_loop.html').read_text()
+    page=Path(__file__).with_name('reference_loop.html').read_text(encoding='utf-8-sig')
     buttons=''.join('<button class="take" data-i="%s"><small>%s</small>%s</button>'%(i,i+1,html.escape(label)) for i,label in enumerate(labels))
-    dest.write_text(page.replace('__CFG__',json.dumps(cfg)).replace('__AUDIO__',json.dumps(data)).replace('__BUTTONS__',buttons))
+    dest.write_text(page.replace('__CFG__',json.dumps(cfg)).replace('__AUDIO__',json.dumps(data)).replace('__BUTTONS__',buttons), encoding='utf-8')
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('files',nargs=3,type=Path);p.add_argument('--bpm',type=float,required=True);p.add_argument('--first',type=int,required=True);p.add_argument('--bars',type=int,default=6)

@@ -1,4 +1,5 @@
 """Compare aligned stereo files by section. Relative band levels use each section's own RMS."""
+from pathlib import Path
 import argparse,csv
 import numpy as np
 from scipy.io.wavfile import read
@@ -25,7 +26,7 @@ if __name__=='__main__':
     p.add_argument('paths',nargs='+');p.add_argument('--bpm',type=float,required=True);p.add_argument('--starts',type=int,nargs='+',required=True);p.add_argument('--out',required=True)
     a=p.parse_args()
     heading='RMS S/M MonoFold Sub100 Low250 Body700 Mid2200 Presence5500 High10000 Air'.split()
-    with open(a.out,'w',newline='') as f:
+    with open(a.out,'w',newline='',encoding='utf-8') as f:
         w=csv.writer(f);w.writerow(['File','Bar','dB',*heading])
         for n,path in enumerate(a.paths):
             size,m=analyse(path,a.starts,a.bpm)
@@ -33,7 +34,7 @@ if __name__=='__main__':
             if duration!=size:raise ValueError('Match audio rates and durations before comparison')
             for kind,data in [('Measured',m),('Delta',m-base)]:
                 if not n and kind=='Delta':continue
-                for b,row in zip(a.starts,data):w.writerow([path.split('/')[-1],b,kind,*row.round(2)])
+                for b,row in zip(a.starts,data):w.writerow([Path(path).name,b,kind,*row.round(2)])
             if n:
                 print(path,heading)
                 for b,row in zip(a.starts,m-base):print(b,row.round(1))

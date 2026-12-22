@@ -1,5 +1,5 @@
 """Extract or populate the fixed FL 26.2.3 live instrument rack."""
-import argparse, re, struct, wave
+import argparse, os, re, struct, wave
 from pathlib import Path
 from collections import Counter, defaultdict
 import mido
@@ -45,7 +45,7 @@ def write_project(src,dest,bpm,paths,patterns=b'',meta=b'',playlist=b'',markers=
         if k==156:raw=struct.pack('<BI',156,round(bpm*1000))
         if k==203:raw=text_event(203,LABELS[ch])
         if k==196:raw=text_event(196,str(paths[ch].resolve()))
-        if k==202:raw=text_event(202,str(dest.parent.resolve())+'/')
+        if k==202:raw=text_event(202,str(dest.parent.resolve())+os.sep)
         if k==233:raw=var(233,playlist)+markers
         if k==213 and swap:
             for old,new in swap.items():

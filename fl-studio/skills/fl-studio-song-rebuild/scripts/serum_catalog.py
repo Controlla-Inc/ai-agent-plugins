@@ -54,6 +54,6 @@ if __name__ == "__main__":
     rows = list(scan(a.root))
     if not rows:
         raise ValueError("No .SerumPreset files found")
-    with a.dest.open("x") as stream:
+    with a.dest.open("x", encoding="utf-8") as stream:
         json.dump(rows, stream, ensure_ascii=False)
     print(len(rows), "files,", sum("partial" in r for r in rows), "partial")

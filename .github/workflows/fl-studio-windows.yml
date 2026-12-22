@@ -1,0 +1,35 @@
+name: FL Studio Windows checks
+on:
+  push:
+    branches: [main, fl-studio-windows]
+    paths: ['fl-studio/**', '.github/workflows/fl-studio-windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the download against the source
+        shell: pwsh
+        run: |
+          Expand-Archive fl-studio/fl-studio-song-rebuild.zip -DestinationPath "$env:RUNNER_TEMP\unpacked"
+          $skill = "$env:RUNNER_TEMP\unpacked\fl-studio-song-rebuild"
+          "SKILL=$skill" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          python -c "from pathlib import Path; import sys; files=lambda path:{f.relative_to(path):f.read_bytes().replace(b'\r\n',b'\n') for f in path.rglob('*') if f.is_file()}; assert files(Path(sys.argv[1]))==files(Path('fl-studio/skills/fl-studio-song-rebuild'))" "$skill"
+      - name: Install test dependencies
+        shell: pwsh
+        run: |
+          python -m pip install -r "$env:SKILL\scripts\requirements.txt" "mcp>=1.12,<2" imageio-ffmpeg
+          python -c "import imageio_ffmpeg, shutil, os; shutil.copyfile(imageio_ffmpeg.get_ffmpeg_exe(), os.path.join(os.environ['RUNNER_TEMP'],'ffmpeg.exe'))"
+          $env:RUNNER_TEMP | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Test local audio, MIDI, installation and simulated FL controller
+        shell: pwsh
+        run: python -B fl-studio/tests/check_bridge.py "$env:SKILL"

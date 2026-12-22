@@ -152,7 +152,7 @@ def main():
         out = simplify(src, a.track, a.max_notes)
     else:
         if a.map is None: p.error('Supply an explicit --map JSON file')
-        out = drums(src, {int(k): int(v) for k, v in json.loads(a.map.read_text()).items()})
+        out = drums(src, {int(k): int(v) for k, v in json.loads(a.map.read_text(encoding='utf-8-sig')).items()})
     out.save(a.output)
     print(json.dumps({'output': str(a.output), 'tracks': len(out.tracks),
                       'note_ons': sum(m.type == 'note_on' and m.velocity > 0 for tr in out.tracks for m in tr)}))

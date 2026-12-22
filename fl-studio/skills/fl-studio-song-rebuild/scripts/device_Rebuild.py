@@ -15,9 +15,9 @@ def OnIdle():
         stamp = os.stat(src).st_mtime_ns
         if stamp == last:
             return
-        last = stamp
         with open(src) as f:
             req = json.load(f)
+        last = stamp
         if abs(time.time()-req["time"]) > 4:
             return
         out = {"id":req["id"]}

@@ -11,7 +11,7 @@ def arrange(src,folder,marker_file,dest,bpm,bars):
     for i in range(2,14):
         bus=14 if i in (2,8,9) else 16 if i in (3,4,5,12) else 15
         rack.check(rack.fields(e,235)[i]==bytes(bus)+bytes([1]),'Unexpected group send')
-    keys=json.loads((folder/'Layout.json').read_text())
+    keys=json.loads((folder/'Layout.json').read_text(encoding='utf-8-sig'))
     rack.check(len(keys)==8 and set(keys.values())==set(range(8)) and all(Path(n).name==n and n for n in keys),'Invalid MIDI stem names')
     previous=rack.LABELS,rack.FILES,rack.PADS
     try:
