@@ -87,7 +87,8 @@ def install_starter(user):
         say("OK", "Starter template already there. Left as it is.")
         return
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(HERE.parent / "assets" / f"{STARTER}.flp", target)
+    for name in ("Empty lead.wav", "Empty backing.wav", target.name):
+        shutil.copyfile(HERE.parent / "assets" / name, target.parent / name)
     say("OK", f"Starter template added: {target}")
 
 

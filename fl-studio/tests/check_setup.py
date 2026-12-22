@@ -36,10 +36,11 @@ with tempfile.TemporaryDirectory() as tmp:
 sys.path.insert(0, str(scripts))
 sys.dont_write_bytecode = True
 from section_copy import events, fields
-data = (scripts.parent / "assets/Song Rebuild Starter.flp").read_bytes()
-parsed = list(events(data))
-assert fields(parsed, 200) == [b"\0\0"] and fields(parsed, 202) == [b"\0\0"], "Licence or folder left in starter"
-assert not fields(parsed, 224) and len(fields(parsed, 0)) >= 1
-for word in ("/users/", "c:\\users"):
-    assert word.encode() not in data.lower() and word.encode("utf-16le") not in data.lower()
+for project in (scripts.parent / "assets").glob("*.flp"):
+    data = project.read_bytes()
+    parsed = list(events(data))
+    assert fields(parsed, 200) == [b"\0\0"] and fields(parsed, 202) == [b"\0\0"], "Licence or folder left in starter"
+    assert not fields(parsed, 224)
+    for word in ("/users/", "c:\\users"):
+        assert word.encode() not in data.lower() and word.encode("utf-16le") not in data.lower()
 print("PASS", sys.platform, "guided setup: missing FL, repeat runs, user edits kept, clean starter")

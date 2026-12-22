@@ -35,9 +35,18 @@ Finish by asking which song they want to rebuild. Mention that Controlla jobs ca
 
 ## Starter project
 
-Setup adds **Song Rebuild Starter** under File → New from template. The file is also at assets/Song Rebuild Starter.flp. It needs FL Studio 26.2.3 or later and Serum 2, and holds no notes, songs or presets. Channel order is Percussion sampler 0, Drums FPC 1, Bass Serum 2 at 2, Chords Serum 2 at 3. Sixteen Mixer and Playlist tracks are named and coloured. FPC uses FL factory samples, so replace them with the song's own kit.
+Setup adds **Song Rebuild Starter** under File → New from template. It needs FL Studio 26.2.3 or later and Serum 2. It has a channel for every usual part and holds no notes, songs, samples or presets.
 
-This is the 26.2.3 starter layout expected by [fpc_test.py](midi.md), [serum_pattern.py](serum.md) and the helpers that build on their output. Work on a copy. For leads, pads or plucks add Serum 2 channels to the working copy. The 12-channel rack in [live arrangements](live-arrange.md) is a different layout and is not included. If the user has no Serum 2, keep the MIDI and use their own synths.
+| Channels | Instrument |
+| --- | --- |
+| Kick, Snare, Closed hat, Percussion | FPC with FL's factory sounds |
+| Bass, Chords, Lead, Pad, Pluck | Serum 2 on its plain Init sound |
+| Vocal chops | FPC, for up to 16 slices |
+| Lead vocal, Backing vocals | Audio, silent until filled |
+
+Each has its own Mixer track, grouped into Vocal Bus, Music Bus and Drum Bus. To fill it with a song use the [song project builder](song-project.md) instead of asking the user to import parts by hand.
+
+assets/Basic layout.flp is a smaller four-channel project for [fpc_test.py](midi.md) and [serum_pattern.py](serum.md). Those helpers and the ones that build on them expect that layout.
 
 ## Undo
 

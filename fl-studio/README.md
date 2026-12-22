@@ -11,7 +11,7 @@ Install this skill: https://github.com/Controlla-Inc/ai-agent-plugins/tree/main/
 Then read its SKILL.md and set everything up for me. Explain what you're installing, then walk me through the FL Studio steps one at a time.
 ```
 
-Codex installs the skill, the audio tools and the FL Studio connection, and adds a blank starter project. It will ask you to approve the install. You then restart the app, pick one MIDI input in FL Studio (about a minute, Codex guides you) and tell it which song to rebuild. If Codex says the skill is ready on your next message, reply "carry on".
+Codex installs the skill, the audio tools and the FL Studio connection, and adds a starter project with a channel for every part. It will ask you to approve the install. You then restart the app, pick one MIDI input in FL Studio (about a minute, Codex guides you) and tell it which song to rebuild. If Codex says the skill is ready on your next message, reply "carry on".
 
 You need FL Studio 26.2.3 or later, opened at least once. The starter project uses Serum 2. On Windows you also create a virtual MIDI port, and live control is in beta.
 
@@ -47,6 +47,6 @@ For a Controlla track, supply the full take ID including the final number. Ask C
 - FL Studio to open projects and audition parts. The live bridge and specialized project tools were tested on Apple silicon with FL Studio Producer Edition 26.2.3. Windows live control is in beta. It uses a dedicated MIDI input and a local controller folder.
 - Your own copies of any plugins you choose. Serum 2, Kickstart 2 and Controlla Voice are optional. Their licenses and credits are separate.
 
-The skill includes instructions, helper scripts and optional [Windows](skills/fl-studio-song-rebuild/references/windows.md) and [Mac bridges](skills/fl-studio-song-rebuild/references/connection.md). It includes a blank starter project and no recordings or paid presets. Direct FLP editing works with that starter layout. For other setups, use the MIDI and audio import workflow. To undo the setup, ask Codex to run it with --remove. Back up projects before editing. Check transcription, sound and timing by ear.
+The skill includes instructions, helper scripts and optional [Windows](skills/fl-studio-song-rebuild/references/windows.md) and [Mac bridges](skills/fl-studio-song-rebuild/references/connection.md). It includes a blank 12-channel starter project (drums, percussion, bass, chords, lead, pad, pluck, vocal chops and vocals) and no recordings or paid presets. Direct FLP editing works with that starter layout. For other setups, use the MIDI and audio import workflow. To undo the setup, ask Codex to run it with --remove. Back up projects before editing. Check transcription, sound and timing by ear.
 
 The adapted FL Studio MCP components retain their [original license](skills/fl-studio-song-rebuild/scripts/LICENSE).

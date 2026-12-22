@@ -21,7 +21,7 @@ In FPC check the loaded layout and numeric assignments. Clear or replace every a
 
 Only for a copy of the 26.2.3 starter described in production.md, 96 PPQ with the original 28,494-byte FPC state at channel index 1. The test writes a separate FLP and MIDI directly. It does not exercise the FL import dialog. Use the normal workflow above on other layouts. Use a short ASCII destination, an isolated constant-tempo 4/4 CV.mid and one mono or stereo WAV per pitch named with prefixes "36 ", "38 " and "42 ". Choose four bars containing all three pitches. The file uses absolute paths. Keep its folder in place and use FL's own zipped export for portability after verification.
 
-    python scripts/fpc_test.py starter.flp kit test --first-bar 11 --bpm 116
+    python scripts/fpc_test.py "assets/Basic layout.flp" kit test --first-bar 11 --bpm 116
 
 The script checks events and pad IDs, substitutes the same hit across the original 5 kick, 4 snare and 3 hat layers and writes notes into Pattern 1. Other pads retain their original sounds. This is a diagnostic fixture, never a finished kit. Check actual FPC note layout on opening. Select PAT and Pattern 1. Compare the note count, timing, meter and bounce to the prepared MIDI. A separate sample preview cannot prove native playback. If any discrepancy occurs, return to the original clean template and use FL's native loading and MIDI import controls.
 

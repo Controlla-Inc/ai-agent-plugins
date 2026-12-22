@@ -22,8 +22,8 @@ For a warm bass, a tested starting point was the default saw with phase randomne
 
 ## Optional FLP experiment
 
-For a copy of the exact FL Studio 26.2.3 Song Rebuild starter, channel index 2 is the first Serum instance. The following helper checks that both Init chunks match byte for byte, embeds the two new VST3 state chunks and writes four bars or less of type 0, 96 PPQ MIDI into Pattern 1. It refuses incompatible starters and pre-existing output files. The Playlist remains empty. Use the session's real whole-number BPM.
+For the included assets/Basic layout.flp, channel index 2 is the first Serum instance. The following helper checks that both Init chunks match byte for byte, embeds the two new VST3 state chunks and writes four bars or less of type 0, 96 PPQ MIDI into Pattern 1. It refuses incompatible starters and pre-existing output files. The Playlist remains empty. Use the session's real whole-number BPM.
 
-    python scripts/serum_pattern.py starter.flp new-take/Init.vst3preset new-take/Patch.vst3preset part.mid separate-test.flp --bpm 116
+    python scripts/serum_pattern.py "assets/Basic layout.flp" new-take/Init.vst3preset new-take/Patch.vst3preset part.mid separate-test.flp --bpm 116
 
 Structural checks passed on a nine-note test. The user confirmed bass playback in FL Studio. Exact parameter recall remains unverified. Use the normal FL Studio instrument, MIDI import and Save As workflow if the wrapper differs. Keep experimental files local until tested for working paths and plugin recall.

@@ -1,5 +1,7 @@
 # Reuse a verified live instrument rack
 
+For a new song on the included starter use the [song project builder](song-project.md). This page covers a personal rack with its own sounds.
+
 The user confirmed playback of the full editable instrument project in FL Studio 26.2.3. This evidence covers the live version. Individual preset values, the sampler alternative, and all three bus mute tests were not independently confirmed. Keep the working project intact.
 
 Use scripts/live_arrange.py with Python and mido on this exact 12-channel, ten-instrument, two-vocal layout. It preserves installed instrument states, drum samples, insert assignments and buses. It does not select new patches, transcribe a new song, generate a kit or extract vocals. Reassess sound choices for each reference. Do not include personal racks, recordings, commercial samples or plugin states in the shared skill.

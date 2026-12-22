@@ -42,7 +42,11 @@ jobs:
           New-Item -ItemType Directory "$user\Settings" | Out-Null
           & "$env:SKILL\scripts\setup_windows.cmd" --no-codex --user-data $user
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          & "$env:LOCALAPPDATA\FL-Codex\env\Scripts\python.exe" -B fl-studio/tests/check_setup.py "$env:SKILL"
+          $python = "$env:LOCALAPPDATA\FL-Codex\env\Scripts\python.exe"
+          & $python -B fl-studio/tests/check_setup.py "$env:SKILL"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory C:\fl | Out-Null
+          & $python -B fl-studio/tests/check_project.py "$env:SKILL" C:\fl
   mac:
     runs-on: macos-latest
     timeout-minutes: 10
@@ -58,3 +62,5 @@ jobs:
           python="$HOME/Library/Application Support/FL-Codex/env/bin/python"
           "$python" -B fl-studio/tests/check_setup.py "$skill"
           "$python" -B fl-studio/tests/check_bridge.py "$skill"
+          mkdir -p "$HOME/fl"
+          "$python" -B fl-studio/tests/check_project.py "$skill" "$HOME/fl"

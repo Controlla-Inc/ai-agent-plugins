@@ -3,7 +3,7 @@ import argparse, json
 from pathlib import Path
 import live_arrange as rack
 
-def arrange(src,folder,marker_file,dest,bpm,bars):
+def arrange(src,folder,marker_file,dest,bpm,bars,percussion=frozenset({46,43,49,55}),chops=frozenset(range(36,52))):
     _,e=rack.read_project(src)
     labels=[s.decode('utf-16le').rstrip(chr(0)) for s in rack.fields(e,203)]
     plugins=[s.decode('utf-16le').rstrip(chr(0)) for s in rack.fields(e,201)]
@@ -17,7 +17,7 @@ def arrange(src,folder,marker_file,dest,bpm,bars):
     try:
         rack.LABELS=labels
         rack.FILES=keys
-        rack.PADS={0:{46,43,49,55},1:{36,38,42},4:set(range(36,52))}
+        rack.PADS={0:set(percussion),1:{36,38,42},4:set(chops)}
         rack.arrange(src,folder,marker_file,dest,bpm,bars)
     finally:
         rack.LABELS,rack.FILES,rack.PADS=previous
