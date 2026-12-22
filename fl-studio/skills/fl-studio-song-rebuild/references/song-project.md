@@ -33,4 +33,4 @@ Only notes are transferred. The builder reports pitch bends and sustain pedal us
 
 ## Evidence
 
-One command rebuilt a 106-bar song at 135 BPM with eight MIDI parts, 16 vocal slices, five Serum states and two vocals. All 3,075 notes, the five Serum states and the routing matched the project assembled step by step earlier. That layout was played by the user in FL Studio 26.2.3 on Mac. The builder's own output and Windows playback still need listening checks.
+One command rebuilt a 106-bar song at 135 BPM with eight MIDI parts, 16 vocal slices, five Serum states and two vocals. All 3,075 notes, the five Serum states and the routing matched the project assembled step by step earlier. The user played the builder's project in FL Studio 26.2.3 on Mac and confirmed it sounded right. fl_state returned its tempo and all 12 channels. Windows playback still needs a listening check.
