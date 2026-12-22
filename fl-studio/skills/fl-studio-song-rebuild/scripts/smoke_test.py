@@ -13,6 +13,8 @@ try:
     import mido
     import numpy as np
     from song_intake import run
+    from reference_sections import make
+    from grid_midi import prepare
     from check_note_lengths import check_lengths
 except ModuleNotFoundError as exc:
     raise SystemExit(f"Missing {exc.name}. Install scripts/requirements.txt in this Python environment.") from exc
@@ -43,6 +45,14 @@ def main():
         part.tracks.append(mido.MidiTrack([mido.MetaMessage("set_tempo",tempo=500000),
             mido.Message("note_on",note=48), mido.Message("note_off",note=48,time=48)]))
         part.save(root / "bass.mid")
+        prepare(root / "bass.mid",dest / "Intake.json",dest / "Grid draft.mid",root / "aligned.mid")
+        aligned = mido.MidiFile(root / "aligned.mid")
+        if len(aligned.tracks) != 2 or abs(aligned.length - 16) > .001:
+            raise SystemExit("MIDI alignment failed.")
+        player = root / "comparison.html"
+        make([dest / "Checks/Reference.wav"]*3, ["Original","Mix","Clés 音"],120,[1,5],player)
+        if "Clés 音" not in player.read_text(encoding="utf-8"):
+            raise SystemExit("Player encoding check failed.")
         if not check_lengths(root / "bass.mid"):
             raise SystemExit("Unexpected note duration.")
     print("PASS | 120 BPM | 8 bars | stereo WAV and MIDI verified | no FL connection tested")

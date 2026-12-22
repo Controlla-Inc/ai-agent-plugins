@@ -8,7 +8,7 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
+import asyncio
 from types import SimpleNamespace as NS
 from unittest.mock import patch
 
@@ -17,7 +17,22 @@ sys.path.insert(0, str(scripts))
 import server
 import setup_windows
 import smoke_test
-import reference_loop
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+
+async def check_mcp(folder):
+    params = StdioServerParameters(command=sys.executable, args=[
+        str(scripts / "server.py"), "--controller-dir", str(folder)])
+    async with stdio_client(params) as (reader, writer):
+        async with ClientSession(reader, writer) as client:
+            await client.initialize()
+            tools = await client.list_tools()
+            assert {t.name for t in tools.tools} == {"fl_state","fl_parameters","fl_layout","fl_serum"}
+            response = await client.call_tool("fl_state", {})
+            assert not response.isError
+            assert json.loads(response.content[0].text)["channels"][0]["name"] == "Keys 音"
+            print("PASS MCP over stdio, tool discovery and state response")
 
 
 def main():
@@ -74,6 +89,7 @@ def main():
             assert server.fl_layout([[1,-1,"Intro",0]])["tracks"]==[["Intro","Intro"]]
             raw=subprocess.check_output([sys.executable,scripts/"server.py","--controller-dir",folder,"--check"],timeout=30)
             assert json.loads(raw)["bpm"]==127
+            asyncio.run(asyncio.wait_for(check_mcp(folder), timeout=40))
         finally:
             stop.set()
             worker.join()

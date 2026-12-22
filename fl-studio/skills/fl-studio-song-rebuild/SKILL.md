@@ -11,7 +11,7 @@ Work from the user's selected take. Preserve raw files, the current session and 
 
 On a new computer or without a verified rack, use [first run and offline check](references/first-run.md). The shared skill contains no personal FLP template or commercial plugins. Treat project-specific names and numbers in advanced examples as test fixtures.
 
-- Inspect existing deliverables, the actual FL connection and available instruments. Follow [Mac setup and connection checks](references/connection.md) when configuring, troubleshooting or editing through MCP. Keep unrelated MIDI devices unchanged.
+- Inspect existing deliverables, the actual FL connection and available instruments. Follow [Windows setup and connection checks](references/windows.md) or [Mac setup and connection checks](references/connection.md) when configuring, troubleshooting or editing through MCP. Keep unrelated MIDI devices unchanged.
 - Verify the template and channels by name and route. Use [template and controls](references/production.md) for the layout, focused shortcuts, parameter tests and save workflow.
 - For a new workflow, prove a short distinctive passage before expanding to the full arrangement. If automation stalls, tell the user promptly which step failed and what's preserved. Avoid repeating a timed-out interaction. Continue independent work. If one manual action is unavoidable, identify the exact control.
 - If live access is unavailable, provide working MIDI, samples, a reference mix and clear import instructions. State which native checks remain open.

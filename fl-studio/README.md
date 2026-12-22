@@ -4,6 +4,12 @@ A Codex skill for rebuilding a reference track in FL Studio. Start with a record
 
 **[Download FL Studio Song Rebuild (ZIP)](https://raw.githubusercontent.com/Controlla-Inc/ai-agent-plugins/main/fl-studio/fl-studio-song-rebuild.zip)** · [Browse the skill](skills/fl-studio-song-rebuild)
 
+## Windows and Mac
+
+**[Windows setup](skills/fl-studio-song-rebuild/references/windows.md)** · [Mac setup](skills/fl-studio-song-rebuild/references/first-run.md)
+
+One ZIP covers both platforms. Start with the offline check. Windows users can then add the optional MIDI controller and verify the connection against an open FL Studio project. The Windows tests use a simulated FL session. Live Windows playback still needs confirmation.
+
 ## Install
 
 1. Unzip the download. Find the folder named `fl-studio-song-rebuild` containing `SKILL.md`.
@@ -25,9 +31,9 @@ For a Controlla track, supply the full take ID including the final number. Ask C
 ## What you need
 
 - Codex with local file access. Audio analysis uses Python, NumPy, SciPy, mido and FFmpeg.
-- FL Studio to open projects and audition parts. The live bridge and specialized project tools were tested on Apple silicon with FL Studio Producer Edition 26.2.3. Windows live control is untested and the included CoreMIDI bridge is Mac-only.
+- FL Studio to open projects and audition parts. The live bridge and specialized project tools were tested on Apple silicon with FL Studio Producer Edition 26.2.3. Windows live control is in beta. It uses a dedicated MIDI input and a local controller folder.
 - Your own copies of any plugins you choose. Serum 2, Kickstart 2 and Controlla Voice are optional. Their licenses and credits are separate.
 
-The skill includes instructions, helper scripts and an optional [Mac bridge](skills/fl-studio-song-rebuild/references/connection.md). It includes no recordings, paid presets or ready-made FLP. Direct FLP editing requires a compatible local rack. For other setups, use the MIDI and audio import workflow. Back up projects before editing. Check transcription, sound and timing by ear.
+The skill includes instructions, helper scripts and optional [Windows](skills/fl-studio-song-rebuild/references/windows.md) and [Mac bridges](skills/fl-studio-song-rebuild/references/connection.md). It includes no recordings, paid presets or ready-made FLP. Direct FLP editing requires a compatible local rack. For other setups, use the MIDI and audio import workflow. Back up projects before editing. Check transcription, sound and timing by ear.
 
 The adapted FL Studio MCP components retain their [original license](skills/fl-studio-song-rebuild/scripts/LICENSE).

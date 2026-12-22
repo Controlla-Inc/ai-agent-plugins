@@ -93,7 +93,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     root = args.controller_dir.expanduser().resolve()
     if args.check:
-        state = fl_state()
+        try:
+            state = fl_state()
+        except (RuntimeError, OSError) as exc:
+            raise SystemExit(str(exc)) from exc
         if "error" in state or not {"channels", "bpm", "playing"} <= state.keys():
             raise SystemExit(state.get("error", "Unexpected FL state"))
         print(json.dumps(state, indent=2))

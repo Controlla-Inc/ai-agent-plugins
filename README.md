@@ -144,10 +144,10 @@ Add the skill to ChatGPT from the zip, then ask for a song as in the example abo
 
 Rebuild a recording or a Controlla Voice take in **FL Studio**. Prepare MIDI for bass, chords and leads, map drum hits in FPC, match Serum 2 sounds and compare the mix with the original.
 
-**[Download the skill (ZIP)](https://raw.githubusercontent.com/Controlla-Inc/ai-agent-plugins/main/fl-studio/fl-studio-song-rebuild.zip)** · [Installation and first run](fl-studio/README.md) · [Browse the files](fl-studio/skills/fl-studio-song-rebuild)
+**[Download for Windows and Mac (ZIP)](https://raw.githubusercontent.com/Controlla-Inc/ai-agent-plugins/main/fl-studio/fl-studio-song-rebuild.zip)** · [Windows setup](fl-studio/skills/fl-studio-song-rebuild/references/windows.md) · [Installation and first run](fl-studio/README.md) · [Browse the files](fl-studio/skills/fl-studio-song-rebuild)
 
 Extract the `fl-studio-song-rebuild` folder into `~/.codex/skills/` and start a new Codex session. Try this first.
 
 > Use $fl-studio-song-rebuild to check my setup and run the offline test before opening FL Studio or using paid services.
 
-The offline test uses Python and FFmpeg. The optional live bridge was tested on Apple silicon with FL Studio Producer Edition 26.2.3. Use your own plugins and samples. Controlla jobs may spend credits.
+The offline test uses Python and FFmpeg. The optional Windows controller is in beta. Mac live control was tested on Apple silicon with FL Studio Producer Edition 26.2.3. Use your own plugins and samples. Controlla jobs may spend credits.
