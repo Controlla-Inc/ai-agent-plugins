@@ -7,9 +7,13 @@ description: Rebuild an uploaded, local or Controlla Voice song as an editable F
 
 Work from the user's selected take. Preserve raw files, the current session and an untouched template. Make a named working copy before editing. Track source identity, job IDs, BPM, key, sample rate, origin, paths, routing, pad maps, listening notes and unresolved checks in the project folder. Keep personal material and credentials outside this skill.
 
+## Set up for the user
+
+When the user has just installed this skill, asks to be set up, or fl_state is unavailable, do the setup for them. Follow [guided setup](references/setup.md). Run one command, then walk them through the few FL Studio clicks one at a time. Avoid handing them a list of commands. For offline work only, use [first run](references/first-run.md).
+
 ## Start with a useful test
 
-On a new computer or without a verified rack, use [first run and offline check](references/first-run.md). The shared skill contains no personal FLP template or commercial plugins. Treat project-specific names and numbers in advanced examples as test fixtures.
+The shared skill includes a blank [starter project](references/setup.md#starter-project) and no commercial plugins, presets or samples. Treat project-specific names and numbers in advanced examples as test fixtures.
 
 - Inspect existing deliverables, the actual FL connection and available instruments. Follow [Windows setup and connection checks](references/windows.md) or [Mac setup and connection checks](references/connection.md) when configuring, troubleshooting or editing through MCP. Keep unrelated MIDI devices unchanged.
 - Verify the template and channels by name and route. Use [template and controls](references/production.md) for the layout, focused shortcuts, parameter tests and save workflow.
@@ -18,7 +22,7 @@ On a new computer or without a verified rack, use [first run and offline check](
 
 ## Obtain and prepare the song
 
-For a new recording begin with [single-song intake and kit preparation](references/new-song.md). After stem playback, follow the [instrument audition and recall checks](references/new-song.md#phase-18-instrument-audition). Use the confirmed local starter when compatible and skip repeated setup tests. For another take follow the [repeat rebuild checks](references/new-song.md#phase-33-repeat-rebuild), including independent MIDI duration checks before rendering.
+For a new recording begin with [single-song intake and kit preparation](references/new-song.md). After stem playback, follow the [instrument audition and recall checks](references/new-song.md#phase-18-instrument-audition). For a first full version use the [song project builder](references/song-project.md), which places every part, drum sound, vocal and Serum state in one command. Use the confirmed local starter when compatible and skip repeated setup tests. For another take follow the [repeat rebuild checks](references/new-song.md#phase-33-repeat-rebuild), including independent MIDI duration checks before rendering.
 
 Reuse matching completed work when appropriate. For a fresh rebuild, use only the chosen mix and this run's outputs. For new Controlla jobs, check current price and balance, follow the user's budget, and use the connected tools' current upload, analysis, creation, polling and download instructions. Generate or remix only when requested. Check the chosen take before splitting. Request needed stems, song-to-MIDI and regenerated drum one-shots. Reuse an eligible same-file drum separation. Resume pending jobs by ID before resubmitting. Keep Controlla billing separate from Codex usage.
 

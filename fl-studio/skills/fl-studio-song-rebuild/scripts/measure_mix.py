@@ -4,10 +4,11 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from ffmpeg_path import ffmpeg
 
 def measure(path):
     result = subprocess.run(
-        ["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", str(path.resolve()),
+        [ffmpeg() or "ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", str(path.resolve()),
          "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-"],
         capture_output=True, text=True, check=True)
     summary = result.stderr.rsplit("Summary:", 1)[-1]

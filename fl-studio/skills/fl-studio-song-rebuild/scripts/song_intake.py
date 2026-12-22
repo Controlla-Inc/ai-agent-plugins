@@ -4,6 +4,7 @@ import argparse, hashlib, json, subprocess, tempfile, wave, math
 import numpy as np
 from scipy.signal import correlate, find_peaks
 import mido
+from ffmpeg_path import ffmpeg
 
 def pulse(env):
     x=env-env.mean()
@@ -55,7 +56,7 @@ def run(source,dest,bpm=None,downbeat=None):
         root=Path(tmp)/'project'
         root.mkdir()
         for name in ('MIDI','Raw','Stems','Kit','Patches','Checks'): (root/name).mkdir()
-        ff=['ffmpeg','-nostdin','-v','error','-n','-i',str(source.resolve()),'-map','0:a:0','-vn']
+        ff=[ffmpeg() or 'ffmpeg','-nostdin','-v','error','-n','-i',str(source.resolve()),'-map','0:a:0','-vn']
         x=np.frombuffer(subprocess.check_output(ff+['-ar','12000','-ac','1','-f','f32le','-']),dtype='<f4')
         result=dict(source=source.name,sha256=digest.hexdigest(),**analyze(x))
         result['grid']='pending listening check'

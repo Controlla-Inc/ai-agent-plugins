@@ -5,10 +5,11 @@ import json
 from pathlib import Path
 import subprocess
 import wave
+from ffmpeg_path import ffmpeg
 
 
 def convert(source, dest, rate):
-    subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-n', '-i', str(source),
+    subprocess.run([ffmpeg() or 'ffmpeg', '-v', 'error', '-nostdin', '-n', '-i', str(source),
                     '-ar', str(rate), '-ac', '2', '-c:a', 'pcm_s24le', str(dest)], check=True)
     with wave.open(str(dest), 'rb') as w:
         return w.getparams(), w.readframes(w.getnframes())
