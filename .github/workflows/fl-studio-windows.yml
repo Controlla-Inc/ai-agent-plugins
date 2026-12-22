@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, fl-studio-windows]
     paths: ['fl-studio/**', '.github/workflows/fl-studio-windows.yml']
+  pull_request:
+    paths: ['fl-studio/**', '.github/workflows/fl-studio-windows.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,3 +35,26 @@ jobs:
       - name: Test local audio, MIDI, installation and simulated FL controller
         shell: pwsh
         run: python -B fl-studio/tests/check_bridge.py "$env:SKILL"
+      - name: Run guided setup from nothing
+        shell: pwsh
+        run: |
+          $user = "$env:RUNNER_TEMP\FL Studio"
+          New-Item -ItemType Directory "$user\Settings" | Out-Null
+          & "$env:SKILL\scripts\setup_windows.cmd" --no-codex --user-data $user
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$env:LOCALAPPDATA\FL-Codex\env\Scripts\python.exe" -B fl-studio/tests/check_setup.py "$env:SKILL"
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run guided setup from nothing
+        run: |
+          mkdir -p "$HOME/Documents/Image-Line/FL Studio/Settings"
+          skill=fl-studio/skills/fl-studio-song-rebuild
+          bash "$skill/scripts/setup_mac.sh" --no-codex
+          python="$HOME/Library/Application Support/FL-Codex/env/bin/python"
+          "$python" -B fl-studio/tests/check_setup.py "$skill"
+          "$python" -B fl-studio/tests/check_bridge.py "$skill"

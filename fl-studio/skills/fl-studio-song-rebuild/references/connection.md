@@ -12,6 +12,8 @@ A real response contains tempo, transport and live channel names. Tool discovery
 
 ## New setup when requested
 
+Use [guided setup](setup.md) first. The steps below are the manual route, which compiles the MIDI ports with Command Line Tools and must be restarted after logout.
+
 From a stable skill folder on macOS with Command Line Tools, uv and Codex CLI, inspect existing files and configuration first. Stop if a different controller or registration would be overwritten. Preserve backups. Use the local user account. Install dependencies in a dedicated environment outside this skill. Run these steps selectively, skipping working components.
 
     state="$HOME/Library/Application Support/FL-Codex"

@@ -3,11 +3,12 @@ from contextlib import redirect_stdout
 import io
 import json
 from pathlib import Path
-import shutil
 import tempfile
 import wave
 
-if not shutil.which("ffmpeg"):
+from ffmpeg_path import ffmpeg
+
+if not ffmpeg():
     raise SystemExit("Install FFmpeg and make its ffmpeg executable available on PATH.")
 try:
     import mido

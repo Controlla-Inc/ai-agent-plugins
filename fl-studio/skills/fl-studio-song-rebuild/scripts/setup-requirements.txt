@@ -1,0 +1,5 @@
+# Installed by guided setup on top of requirements.txt.
+mcp>=1.12,<2
+imageio-ffmpeg>=0.6,<1
+zstandard>=0.23,<1
+cbor2>=5.6,<7

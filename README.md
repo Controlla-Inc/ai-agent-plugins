@@ -146,8 +146,11 @@ Rebuild a recording or a Controlla Voice take in **FL Studio**. Prepare MIDI for
 
 **[Download for Windows and Mac (ZIP)](https://raw.githubusercontent.com/Controlla-Inc/ai-agent-plugins/main/fl-studio/fl-studio-song-rebuild.zip)** · [Windows setup](fl-studio/skills/fl-studio-song-rebuild/references/windows.md) · [Installation and first run](fl-studio/README.md) · [Browse the files](fl-studio/skills/fl-studio-song-rebuild)
 
-Extract the `fl-studio-song-rebuild` folder into `~/.codex/skills/` and start a new Codex session. Try this first.
+Paste this into the ChatGPT desktop app in Codex mode. It installs the skill and walks you through the rest.
 
-> Use $fl-studio-song-rebuild to check my setup and run the offline test before opening FL Studio or using paid services.
+```text
+Install this skill: https://github.com/Controlla-Inc/ai-agent-plugins/tree/main/fl-studio/skills/fl-studio-song-rebuild
+Then read its SKILL.md and set everything up for me. Explain what you're installing, then walk me through the FL Studio steps one at a time.
+```
 
-The offline test uses Python and FFmpeg. The optional Windows controller is in beta. Mac live control was tested on Apple silicon with FL Studio Producer Edition 26.2.3. Use your own plugins and samples. Controlla jobs may spend credits.
+Or extract the ZIP into `~/.codex/skills/`, start a new session and ask Codex to set it up. The optional Windows controller is in beta. Mac live control was tested on Apple silicon with FL Studio Producer Edition 26.2.3. Use your own plugins and samples. Controlla jobs may spend credits.

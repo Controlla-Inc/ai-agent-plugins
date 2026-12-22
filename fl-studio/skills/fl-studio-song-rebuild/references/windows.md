@@ -1,5 +1,7 @@
 # Windows setup
 
+[Guided setup](setup.md) runs steps 1, 2 and the registration in step 4 with one command, using its own environment in %LOCALAPPDATA%\FL-Codex\env. You still need the MIDI input in step 3. The rest of this page is the manual route.
+
 Use the offline workflow first. Add the optional controller for live project state, plugin parameters, Serum controls and mixer layout. The controller needs a dedicated MIDI input so FL runs its idle callback. The requests themselves are files in the controller folder. The Mac CoreMIDI program is unnecessary on Windows.
 
 ## 1. Check audio and MIDI locally

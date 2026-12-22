@@ -7,9 +7,13 @@ description: Rebuild an uploaded, local or Controlla Voice song as an editable F
 
 Work from the user's selected take. Preserve raw files, the current session and an untouched template. Make a named working copy before editing. Track source identity, job IDs, BPM, key, sample rate, origin, paths, routing, pad maps, listening notes and unresolved checks in the project folder. Keep personal material and credentials outside this skill.
 
+## Set up for the user
+
+When the user has just installed this skill, asks to be set up, or fl_state is unavailable, do the setup for them. Follow [guided setup](references/setup.md). Run one command, then walk them through the few FL Studio clicks one at a time. Avoid handing them a list of commands. For offline work only, use [first run](references/first-run.md).
+
 ## Start with a useful test
 
-On a new computer or without a verified rack, use [first run and offline check](references/first-run.md). The shared skill contains no personal FLP template or commercial plugins. Treat project-specific names and numbers in advanced examples as test fixtures.
+The shared skill includes a blank [starter project](references/setup.md#starter-project) and no commercial plugins, presets or samples. Treat project-specific names and numbers in advanced examples as test fixtures.
 
 - Inspect existing deliverables, the actual FL connection and available instruments. Follow [Windows setup and connection checks](references/windows.md) or [Mac setup and connection checks](references/connection.md) when configuring, troubleshooting or editing through MCP. Keep unrelated MIDI devices unchanged.
 - Verify the template and channels by name and route. Use [template and controls](references/production.md) for the layout, focused shortcuts, parameter tests and save workflow.
