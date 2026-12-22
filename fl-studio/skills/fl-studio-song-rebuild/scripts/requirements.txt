@@ -1,0 +1,4 @@
+# Local analysis, MIDI and comparison tools. FFmpeg must also be on PATH.
+mido>=1.3,<2
+numpy>=1.26,<3
+scipy>=1.12,<2

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reference loop</title>
+<style>
+*{box-sizing:border-box}body{background:#10141d;color:#f6f7ff;font:16px system-ui;margin:0;padding:8vh 5vw}main{max-width:800px;margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,small,footer{font:13px ui-monospace,monospace;letter-spacing:.06em;color:#a6bdcf}h1{font-size:clamp(26px,5vw,48px);letter-spacing:-.04em;margin:38px 0 8px}p{color:#b5c4da;line-height:1.6}button,select{background:#202a3a;border:1px solid #40536b;padding:14px;border-radius:10px;color:white;font:600 16px system-ui;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #fbaf84}button:hover{border-color:#74e6cd}button[aria-pressed=true],#play{background:#79e5ca;color:#0a2529}.take{flex:1;min-width:90px;text-align:left;padding:18px 12px}.take small{display:block;margin-bottom:14px;color:inherit}canvas{display:block;width:100%;height:162px;margin:24px 0 12px;background:#161e2c;border-radius:12px;cursor:crosshair}footer{margin-top:38px;border-top:1px solid #394354;padding-top:18px;line-height:1.6}#play{min-width:105px}#msg{color:#79e5ca}label{color:#becde2;font-size:14px}
+</style>
+<main><header><span>REFERENCE LOOP</span><span id="tempo"></span></header>
+<h1 id="title"></h1><p>Switch takes at the same beat. Click the waveform to jump within the loop.</p>
+<div class="row">__BUTTONS__</div><canvas width="1440" height="324" aria-label="Playback position and waveform"></canvas>
+<div class="row"><button id="play">Play</button><span id="msg"></span><label>Loop <select id="range"></select></label></div>
+<footer><span>1 / 2 / 3 &nbsp; Switch take</span><span>Space &nbsp; Play or pause</span><span>RMS matched · Stereo</span></footer></main>
+<script>
+const cfg=__CFG__,raw=__AUDIO__,el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('.take')],canvas=el('wave')||document.querySelector('canvas'),g=canvas.getContext('2d'),bar=240/cfg.bpm;
+let ctx,buffers=[],gains=[],sources=[],take=0,playing=false,start=0,len=bar*cfg.bars,pos=0,origin=0;
+el('title').textContent='Bars '+cfg.first+'–'+(cfg.first+cfg.bars-1);el('tempo').textContent=cfg.bpm+' BPM  /  4:4';
+let menu=el('range');menu.add(new Option('All bars','0,'+cfg.bars));
+for(const n of [2,1])for(let a=0;a+n<=cfg.bars;a+=n)menu.add(new Option('Bar '+(cfg.first+a)+(n>1?'–'+(cfg.first+a+n-1):''),a+','+n));
+const pcm=raw.map(s=>{let b=atob(s),v=new Uint8Array(b.length);for(let i=0;i<v.length;i++)v[i]=b.charCodeAt(i);return new Int16Array(v.buffer)});
+function init(){if(ctx)return;ctx=new AudioContext();buffers=pcm.map(v=>{let b=ctx.createBuffer(2,v.length/2,cfg.rate);for(let j=0;j<2;j++){let x=b.getChannelData(j);for(let i=0;i<x.length;i++)x[i]=v[2*i+j]/32768}return b})}
+function select(i){take=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));gains.forEach((v,j)=>v.gain.setTargetAtTime(i===j?1:0,ctx.currentTime,.004));peaks()}
+function position(){return playing?start+Math.max(0,ctx.currentTime-origin)%len:pos}
+function stop(){pos=position();playing=false;sources.forEach(s=>{s.stop();s.disconnect()});gains.forEach(v=>v.disconnect());sources=[];gains=[];el('play').textContent='Play'}
+function go(){init();ctx.resume();const at=ctx.currentTime+.025;origin=at-(pos-start);playing=true;
+buffers.forEach((b,j)=>{let s=ctx.createBufferSource(),v=ctx.createGain();s.buffer=b;s.loop=true;s.loopStart=start;s.loopEnd=start+len;v.gain.value=j===take?1:0;s.connect(v).connect(ctx.destination);s.start(at,pos);sources.push(s);gains.push(v)});el('play').textContent='Pause'}
+function toggle(){if(playing)stop();else go()}
+function seek(t){let was=playing;stop();pos=t;if(was)go()}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));el('play').onclick=toggle;
+menu.onchange=()=>{let [i,n]=menu.value.split(',').map(Number);start=i*bar;len=n*bar;seek(start)};
+canvas.onclick=e=>{let t=e.offsetX/canvas.clientWidth*cfg.bars*bar;if(t<start||t>=start+len){start=0;len=bar*cfg.bars;menu.selectedIndex=0}seek(Math.min(t,start+len-.001))};
+window.onkeydown=e=>{if(e.repeat||e.altKey||e.metaKey||e.ctrlKey)return;if('123'.includes(e.key)&&e.key.length===1)select(Number(e.key)-1);if(e.code==='Space'&&e.target!==menu){e.preventDefault();toggle()}};
+let levels=[];function peaks(){let v=pcm[take];levels=[];for(let j=0;j<360;j++){let p=0;for(let i=Math.floor(j*v.length/360);i<(j+1)*v.length/360;i+=7)p=Math.max(p,Math.abs(v[i]));levels.push(p/32768)}}
+function frame(){let t=position()/bar,w=1440/cfg.bars;g.clearRect(0,0,1440,324);g.fillStyle='#243546';g.fillRect(start/bar*w,0,len/bar*w,324);
+g.font='24px monospace';for(let i=0;i<cfg.bars;i++){g.fillStyle='#688297';g.fillRect(i*w,0,1,324);g.fillStyle='#d7e7f5';g.fillText(cfg.first+i,i*w+14,34)}
+levels.forEach((p,i)=>{g.fillStyle=i*4<t*w?'#79e5ca':'#849db9';g.fillRect(i*4,182-137*p,3,2+274*p)});g.fillStyle='#ffd39e';g.fillRect(t*w,0,4,324);el('msg').textContent='Bar '+(cfg.first+Math.floor(t))+' · Beat '+(1+Math.floor(t%1*4));requestAnimationFrame(frame)}
+select(0);frame()
+</script></html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "FL Studio Song Rebuild"
+  short_description: "Rebuild songs with editable MIDI, Serum 2 and FPC"
+  default_prompt: "Use $fl-studio-song-rebuild to rebuild my reference in FL Studio, matching the mix and verifying the editable parts."

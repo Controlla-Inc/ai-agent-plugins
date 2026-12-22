@@ -5,8 +5,9 @@ GitHub Copilot to [Controlla Voice](https://voice.controlla.xyz/mcp) and your DA
 
 - [`ableton/`](#ableton): build an AI song into an editable Ableton Live session, or [score a video clip](#score-a-video-music-to-movie) in Ableton (Claude Code and other agents)
 - [`logic/`](#logic-chatgpt): rebuild an AI song as an editable Logic Pro session (ChatGPT)
+- [`fl-studio/`](#fl-studio-codex) helps Codex rebuild a reference track with editable MIDI, Serum 2 and FPC
 
-Each plugin folder is packaged two ways:
+The Ableton plugin is packaged two ways. Logic and FL Studio are available as standalone skill downloads below.
 
 - **Claude Code plugin**: `.claude-plugin/plugin.json`, `.mcp.json` and `commands/`
 - **[Agent Plugins 1.0](https://agent-plugins.org/specification)** (the open format other agents
@@ -138,3 +139,15 @@ instruments, and the regenerated drum kit played by MIDI in Drum Machine Designe
 - Logic Pro, and Python 3 for the alignment and MIDI scripts in `scripts/`.
 
 Add the skill to ChatGPT from the zip, then ask for a song as in the example above.
+
+## FL Studio (Codex)
+
+Rebuild a recording or a Controlla Voice take in **FL Studio**. Prepare MIDI for bass, chords and leads, map drum hits in FPC, match Serum 2 sounds and compare the mix with the original.
+
+**[Download the skill (ZIP)](https://raw.githubusercontent.com/Controlla-Inc/ai-agent-plugins/main/fl-studio/fl-studio-song-rebuild.zip)** · [Installation and first run](fl-studio/README.md) · [Browse the files](fl-studio/skills/fl-studio-song-rebuild)
+
+Extract the `fl-studio-song-rebuild` folder into `~/.codex/skills/` and start a new Codex session. Try this first.
+
+> Use $fl-studio-song-rebuild to check my setup and run the offline test before opening FL Studio or using paid services.
+
+The offline test uses Python and FFmpeg. The optional live bridge was tested on Apple silicon with FL Studio Producer Edition 26.2.3. Use your own plugins and samples. Controlla jobs may spend credits.
