@@ -15,7 +15,7 @@ Codex installs the skill, the audio tools and the FL Studio connection, and adds
 
 You need FL Studio 26.2.3 or later, opened at least once. The starter project uses Serum 2. On Windows you also create a virtual MIDI port, and live control is in beta.
 
-**[Download FL Studio Song Rebuild (ZIP)](https://raw.githubusercontent.com/Controlla-Inc/ai-agent-plugins/main/fl-studio/fl-studio-song-rebuild.zip)** · [Browse the skill](skills/fl-studio-song-rebuild)
+**[Download FL Studio Song Rebuild (ZIP)](https://github.com/Controlla-Inc/ai-agent-plugins/releases/download/fl-studio-v1.0.0/fl-studio-song-rebuild.zip)** · [Browse the skill](skills/fl-studio-song-rebuild)
 
 ## Windows and Mac
 
